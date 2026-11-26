@@ -126,7 +126,7 @@ def build_video_upload(mentions, exposure, event_id):
     exposure[brand_col] = exposure[brand_col].str.strip()
     new_smv = pd.DataFrame({
         'Event ID': event_id,
-        'Data ID': smv[mention_id_col],
+        'Data ID': smv['Data ID'],
         'Country': smv['Country'],
         'Platform': smv['Source'],
         'Account': smv['Author'],
