@@ -75,6 +75,7 @@ def build_video_upload(mentions, exposure, event_id):
     estimated_views = smv['Engagement'].div(smv['Engagement Rate'].where(smv['Engagement Rate'].ne(0)))
     smv['Views'] = smv['Views'].fillna(estimated_views.round(0))
 
+    st.dataframe(smv)
     # Require known pricing and parse dates before calculating the output cost.
     cpt_data = {
         'Facebook': 7.80,
