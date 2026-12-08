@@ -72,6 +72,7 @@ def build_video_upload(mentions, exposure, event_id):
     platform_avg = smv.groupby('Source', dropna=True)['Engagement Rate'].mean().to_dict()
     platform_avg['Threads'] = 0.073403
     smv['Engagement Rate'] = smv['Engagement Rate'].fillna(smv['Source'].map(platform_avg))
+    smv['Engagement Rate'] = smv.apply(lambda x: platform_avg['Instagram'] if x['Source']=='Facebook'else x, axis=1)
     estimated_views = smv['Engagement'].div(smv['Engagement Rate'].where(smv['Engagement Rate'].ne(0)))
     smv['Views'] = smv['Views'].fillna(estimated_views.round(0))
 
