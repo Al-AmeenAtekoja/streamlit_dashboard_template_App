@@ -22,6 +22,7 @@ def build_video_upload(mentions, exposure, event_id):
     }
     # Normalize source names and fill missing author names before filtering rows.
     clean_platform = {
+        'bsky.app': 'Bluesky',
         'instagram.com': 'Instagram',
         'facebook.com': 'Facebook',
         'FaceBook': 'Facebook',
